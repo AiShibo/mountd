@@ -6,6 +6,7 @@ MAN=	exports.5 mountd.8
 .PATH: ${.CURDIR}/../../lib/libutil
 .PATH: ${.CURDIR}/../../lib/libc/rpc
 SRCS+= mountd.c imsg.c imsg-buffer.c rpc_commondata.c svc.c
+# SRCS+= mountd.c imsg.c imsg-buffer.c rpc_commondata.c
 
 LDADD=	-lutil
 DPADD=	${LIBUTIL}

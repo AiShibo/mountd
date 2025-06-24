@@ -853,7 +853,7 @@ mountd_svc_run(void)
 		memcpy(pfd, svc_pollfd, svc_max_pollfd * sizeof(*pfd));
 
 		nready = poll(pfd, svc_max_pollfd, INFTIM);
-		printf("network poll funish! =========================\n");
+		printf("network poll finish! =========================\n");
 		switch (nready) {
 		case -1:
 			if (errno == EINTR)
@@ -993,8 +993,10 @@ mntsrv(struct svc_req *rqstp, SVCXPRT *transp)
 		return;
 	case RPCMNT_DUMP:
 		printf("case 2!\n");
-		if (!svc_sendreply(transp, xdr_mlist, NULL))
+		if (!svc_sendreply(transp, xdr_mlist, NULL)) {
+			printf("case 2 failed!\n");
 			syslog(LOG_ERR, "Can't send reply");
+		}
 		return;
 	case RPCMNT_UMOUNT:
 		printf("case 3!\n");
@@ -1040,6 +1042,8 @@ mntsrv(struct svc_req *rqstp, SVCXPRT *transp)
 			int saved_errno = errno;
 			printf("!!! svc_sendreply failed on fd=%d: %s\n",
 					transp->xp_sock, strerror(saved_errno));
+		} else {
+			printf("success! aaaaa\n");
 		}
 		
 		return;

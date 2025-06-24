@@ -367,6 +367,7 @@ done:
 /*
  * Send a reply to an rpc request
  */
+#if 0
 bool_t
 svc_sendreply(SVCXPRT *xprt, xdrproc_t xdr_results, caddr_t xdr_location)
 {
@@ -381,6 +382,7 @@ svc_sendreply(SVCXPRT *xprt, xdrproc_t xdr_results, caddr_t xdr_location)
 	return (SVC_REPLY(xprt, &rply)); 
 }
 DEF_WEAK(svc_sendreply);
+#endif
 
 /*
  * No procedure error reply
