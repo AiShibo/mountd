@@ -88,7 +88,7 @@ void
 xprt_register(SVCXPRT *xprt)
 {
 	/* ignore failure conditions */
-	(void) __xprt_register(xprt);
+	(void) xprt_register(xprt);
 }
 
 /*

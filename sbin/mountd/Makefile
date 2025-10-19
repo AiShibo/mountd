@@ -1,5 +1,6 @@
 #	$OpenBSD: Makefile,v 1.5 2022/08/29 17:00:30 deraadt Exp $
 
+CC=afl-clang-lto
 PROG=	mountd
 MAN=	exports.5 mountd.8
 

@@ -1,4 +1,5 @@
-imsg.o: /home/shibo/mountd/sbin/mountd/../../lib/libutil/imsg.c \
+imsg.o: /usr/local/llvm19/lib/clang/19/share/asan_ignorelist.txt \
+  /home/share/mountd/sbin/mountd/../../lib/libutil/imsg.c \
   /usr/include/sys/types.h /usr/include/sys/cdefs.h \
   /usr/include/machine/endian.h /usr/include/x86/endian.h \
   /usr/include/sys/_types.h /usr/include/machine/_types.h \
@@ -16,4 +17,4 @@ imsg.o: /home/shibo/mountd/sbin/mountd/../../lib/libutil/imsg.c \
   /usr/include/string.h /usr/include/strings.h \
   /usr/include/xlocale/_strings.h /usr/include/xlocale/_string.h \
   /usr/include/unistd.h /usr/include/sys/unistd.h \
-  /home/shibo/mountd/sbin/mountd/../../lib/libutil/imsg.h
+  /home/share/mountd/sbin/mountd/../../lib/libutil/imsg.h

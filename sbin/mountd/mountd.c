@@ -1,5 +1,6 @@
 #define export_args oexport_args
 #include <compat.h>
+#include <err.h>
 
 /*	$OpenBSD: mountd.c,v 1.98 2025/05/05 13:25:22 claudio Exp $	*/
 /*	$NetBSD: mountd.c,v 1.31 1996/02/18 11:57:53 fvdl Exp $	*/
@@ -153,6 +154,7 @@ struct fhreturn {
 #define IMSG_MLIST_OPEN		0x6
 #define IMSG_MLIST_CLOSE	0x7
 #define IMSG_MLIST_WRITE	0x8
+#define IMSG_EOM			0x9
 
 struct getfh_resp {
 	fhandle_t	gr_fh;
@@ -352,14 +354,83 @@ main(int argc, char *argv[])
 		exit(1);
 	}
 
+	struct imsgbuf other_side;
+	if (imsgbuf_init(&other_side, socks[0])) {
+			printf("imsg_init error!\n");
+			exit(2);
+	}
+
+ for (;;) {
+     unsigned char metadata[8];
+     unsigned char *payload = NULL;
+     ssize_t bytes_read;
+     struct imsgbuf *target_ibuf;
+     unsigned char sender;
+     unsigned char msg_type;
+     unsigned short msg_size;
+     uint32_t msg_id;
+     size_t payload_read = 0;
+ 
+     bytes_read = read(STDIN_FILENO, metadata, 1);
+     if (bytes_read <= 0) break;
+     sender = metadata[0] % 2;
+ 
+     bytes_read = read(STDIN_FILENO, metadata + 1, 1);
+     if (bytes_read <= 0) break;
+     msg_type = (metadata[1] % 10 + 1);
+ 
+     bytes_read = read(STDIN_FILENO, metadata + 2, 2);
+     if (bytes_read < 2) break;
+     msg_size = (metadata[2] | (metadata[3] << 8)) % 65536;
+ 
+     bytes_read = read(STDIN_FILENO, metadata + 4, 4);
+     if (bytes_read < 4) break;
+     // msg_id = metadata[4] | (metadata[5] << 8) | (metadata[6] << 16) | (metadata[7] << 24);
+	 msg_id =
+		 ((uint32_t)(uint8_t)metadata[4])       |
+		 ((uint32_t)(uint8_t)metadata[5] << 8)  |
+		 ((uint32_t)(uint8_t)metadata[6] << 16) |
+		 ((uint32_t)(uint8_t)metadata[7] << 24);
+ 
+     if (msg_size > 0) {
+         payload = malloc(msg_size);
+         if (payload == NULL) break;
+ 
+         while (payload_read < msg_size) {
+             bytes_read = read(STDIN_FILENO, payload + payload_read, msg_size - payload_read);
+             if (bytes_read <= 0) break;
+             payload_read += bytes_read;
+         }
+     }
+ 
+     target_ibuf = &other_side;
+     printf("Fuzzing: sending msg_type=%d, size=%zu, id=%u to %s\n",
+            msg_type, payload_read, msg_id, (sender == 0) ? "other_side" : "other_constraint");
+     imsg_compose(target_ibuf, msg_type, 0, 0, -1, payload, payload_read);
+ 
+     if (payload != NULL) {
+         free(payload);
+         payload = NULL;
+     }
+ }
+ 
+ /* Send IMSG_EOM to both compartments */
+ printf("Fuzzing: sending IMSG_EOM to both compartments\n");
+ imsg_compose(&other_side, IMSG_EOM, 0, 0, -1, NULL, 0);
+ imsgbuf_flush(&other_side);
+
+#if 0
 	switch (fork()) {
 	case -1:
 		syslog(LOG_ERR, "fork: %m");
 		exit(1);
 	case 0:
 		close(socks[0]);
+#endif
 		privchild(socks[1]);
+#if 0
 	}
+#endif
 
 	close(socks[1]);
 
@@ -547,6 +618,9 @@ privchild(int sock)
 			size -= IMSG_HEADER_SIZE;
 
 			switch (imsg.hdr.type) {
+			case IMSG_EOM:
+					exit(1);
+					break;
 			case IMSG_GETFH_REQ:
 				if (size != PATH_MAX) {
 					syslog(LOG_ERR, "Invalid message size");
@@ -607,6 +681,7 @@ privchild(int sock)
 				send_imsg(IMSG_EXPORT_RESP, &error, sizeof(error));
 				break;
 			case IMSG_DELEXPORT:
+				printf("IMSG_DELEXPORT received!!!!!\n");
 				if (size != MNAMELEN) {
 					syslog(LOG_ERR, "Invalid message size");
 					break;
@@ -1285,6 +1360,7 @@ get_exportlist(void)
 	 * the privileged child as we go along to push the export rules into
 	 * the kernel.
 	 */
+	printf("exname is %s\n", exname);
 	if ((exp_file = fopen(exname, "r")) == NULL) {
 		syslog(LOG_ERR, "Can't open %s", exname);
 		exit(2);

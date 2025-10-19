@@ -1,9 +1,10 @@
-mountd.o: mountd.c /home/shibo/mountd/sbin/mountd/../../compat/compat.h \
-  /usr/include/sys/types.h /usr/include/sys/cdefs.h \
-  /usr/include/machine/endian.h /usr/include/x86/endian.h \
-  /usr/include/sys/_types.h /usr/include/machine/_types.h \
-  /usr/include/x86/_types.h /usr/include/machine/_limits.h \
-  /usr/include/x86/_limits.h /usr/include/sys/_endian.h \
+mountd.o: /usr/local/llvm19/lib/clang/19/share/asan_ignorelist.txt \
+  mountd.c /home/share/mountd/sbin/mountd/../../compat/compat.h \
+  /usr/include/err.h /usr/include/sys/cdefs.h /usr/include/sys/_types.h \
+  /usr/include/machine/_types.h /usr/include/x86/_types.h \
+  /usr/include/machine/_limits.h /usr/include/x86/_limits.h \
+  /usr/include/sys/types.h /usr/include/machine/endian.h \
+  /usr/include/x86/endian.h /usr/include/sys/_endian.h \
   /usr/include/sys/_pthreadtypes.h /usr/include/sys/_stdint.h \
   /usr/include/sys/bitcount.h /usr/include/sys/select.h \
   /usr/include/sys/_sigset.h /usr/include/sys/_timeval.h \
@@ -11,7 +12,7 @@ mountd.o: mountd.c /home/shibo/mountd/sbin/mountd/../../compat/compat.h \
   /usr/include/sys/ioctl.h /usr/include/sys/ioccom.h \
   /usr/include/sys/filio.h /usr/include/sys/sockio.h \
   /usr/include/sys/ttycom.h /usr/include/sys/_winsize.h \
-  /home/shibo/mountd/sbin/mountd/../../sys/sys/mount.h \
+  /home/share/mountd/sbin/mountd/../../sys/sys/mount.h \
   /usr/include/sys/ucred.h /usr/include/bsm/audit.h \
   /usr/include/sys/param.h /usr/include/sys/_null.h \
   /usr/include/sys/syslimits.h /usr/include/sys/signal.h \
@@ -25,25 +26,25 @@ mountd.o: mountd.c /home/shibo/mountd/sbin/mountd/../../compat/compat.h \
   /usr/include/time.h /usr/include/xlocale/_time.h \
   /usr/include/sys/uio.h /usr/include/sys/_uio.h /usr/include/sys/wait.h \
   /usr/include/syslog.h \
-  /home/shibo/mountd/sbin/mountd/../../include/rpc/rpc.h \
+  /home/share/mountd/sbin/mountd/../../include/rpc/rpc.h \
   /usr/include/rpc/types.h /usr/include/netconfig.h \
   /usr/include/netinet/in.h /usr/include/netinet6/in6.h \
-  /home/shibo/mountd/sbin/mountd/../../include/rpc/xdr.h \
+  /home/share/mountd/sbin/mountd/../../include/rpc/xdr.h \
   /usr/include/rpc/auth.h \
-  /home/shibo/mountd/sbin/mountd/../../include/rpc/clnt_stat.h \
-  /home/shibo/mountd/sbin/mountd/../../include/rpc/clnt.h \
-  /home/shibo/mountd/sbin/mountd/../../include/rpc/pmap_clnt.h \
+  /home/share/mountd/sbin/mountd/../../include/rpc/clnt_stat.h \
+  /home/share/mountd/sbin/mountd/../../include/rpc/clnt.h \
+  /home/share/mountd/sbin/mountd/../../include/rpc/pmap_clnt.h \
   /usr/include/rpc/rpc_msg.h /usr/include/rpc/auth_unix.h \
-  /home/shibo/mountd/sbin/mountd/../../include/rpc/svc.h \
+  /home/share/mountd/sbin/mountd/../../include/rpc/svc.h \
   /usr/include/poll.h /usr/include/rpc/svc_auth.h \
-  /home/shibo/mountd/sbin/mountd/../../include/rpc/pmap_prot.h \
-  /home/shibo/mountd/sbin/mountd/../../sys/nfs/rpcv2.h \
+  /home/share/mountd/sbin/mountd/../../include/rpc/pmap_prot.h \
+  /home/share/mountd/sbin/mountd/../../sys/nfs/rpcv2.h \
   /usr/include/nfs/nfsproto.h /usr/include/arpa/inet.h \
   /usr/include/ctype.h /usr/include/_ctype.h /usr/include/runetype.h \
   /usr/include/xlocale/_ctype.h /usr/include/errno.h /usr/include/grp.h \
-  /home/shibo/mountd/sbin/mountd/../../lib/libutil/imsg.h \
+  /home/share/mountd/sbin/mountd/../../lib/libutil/imsg.h \
   /usr/include/netdb.h \
-  /home/shibo/mountd/sbin/mountd/../../include/netgroup.h \
+  /home/share/mountd/sbin/mountd/../../include/netgroup.h \
   /usr/include/pwd.h /usr/include/signal.h \
   /usr/include/machine/ucontext.h /usr/include/x86/ucontext.h \
   /usr/include/sys/_ucontext.h /usr/include/stdio.h \
